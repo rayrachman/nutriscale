@@ -23,7 +23,7 @@ LOGO_PNG, LOGO_ICO = generate_logo()
 
 st.set_page_config(page_title="Nutriscale", page_icon=str(LOGO_PNG),
                    layout="wide", initial_sidebar_state="expanded")
-st.markdown(f"<style>{(BASE_DIR / 'style.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+st.markdown(f"<style>/* v2.2-mobile-card */\n{(BASE_DIR / 'style.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------

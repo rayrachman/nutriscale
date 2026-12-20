@@ -639,6 +639,7 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
 }
 
 /* ---- Responsif Mobile (Layar HP <= 768px) ---- */
+/* ---- Responsif Mobile & Tablet (Layar <= 1024px) ---- */
 @media (max-width: 1024px) {
     .stTabs [data-baseweb="tab-list"],
     [data-testid="stTabs"] [role="tablist"] {
@@ -654,9 +655,14 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
     .a4-sheet { padding: 16px !important; }
     .a4-kop { flex-direction: column; }
 
-    /* Header pil: fixed 9999px jadi kartu normal agar tidak menutupi form */
-    .block-container { padding-top: 1.2rem !important; }
+    /* Kembalikan padding atas normal agar tidak kosong melompong */
+    .block-container {
+        padding-top: 1.2rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
 
+    /* Ubah kapsul melayang menjadi kartu persegi membulat normal (bukan oval 9999px) */
     div[class*="st-key-floating_pill_header"],
     body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-floating_pill_header"] {
         position: relative !important;
@@ -665,37 +671,44 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
         right: auto !important;
         width: 100% !important;
         max-width: 100% !important;
-        border-radius: 18px !important;
+        border-radius: 16px !important;
         padding: 14px 16px !important;
         margin-bottom: 16px !important;
         z-index: 1 !important;
     }
 
-    /* Judul full width di atas; 3 tombol kanan sejajar di baris bawah */
+    /* Izinkan subjudul tampil penuh tanpa terpotong di layar sempit */
+    div[class*="st-key-floating_pill_header"] .page-subtitle {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+
+    /* Susun judul di baris 1, dan 3 tombol kanan sejajar di baris 2 */
     div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-direction: row !important;
         flex-wrap: wrap !important;
         gap: 8px !important;
     }
 
-    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {
+    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(1) {
         flex: 1 1 100% !important;
         width: 100% !important;
         min-width: 100% !important;
-        /* kolom judul menyusut ke 1 baris saat wrap, min-height cegah subjudul tertimpa tombol */
-        min-height: 40px !important;
     }
 
-    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
-        flex: 1 1 0 !important;
+    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(2) {
+        flex: 1 1 auto !important;
         width: auto !important;
-        min-width: 0 !important;
+        min-width: 110px !important;
     }
 
-    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3),
-    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(4) {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        min-width: 0 !important;
+    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(3),
+    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(4) {
+        flex: 0 0 46px !important;
+        width: 46px !important;
+        min-width: 46px !important;
     }
 }
 

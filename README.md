@@ -1,233 +1,116 @@
-# 🥗 NutriScale SPPG — Platform Analisis & Perencanaan Gizi
+# 🥗 Nutriscale SPPG — Platform Manajemen Operasional & Analisis Gizi
 
-**NutriScale SPPG** adalah aplikasi web interaktif berbasis **Python dan Streamlit** yang dikembangkan untuk membantu proses perencanaan, perhitungan, pencatatan, dan analisis gizi pada lingkungan **Satuan Pelayanan Pemenuhan Gizi (SPPG)**.
+**Nutriscale SPPG** adalah aplikasi web interaktif dan desktop offline berbasis **Python** yang dirancang untuk mendigitalisasi alur kerja harian ahli gizi dan tim operasional pada **Satuan Pelayanan Pemenuhan Gizi (SPPG)**.
 
-Aplikasi ini mengintegrasikan **database lebih dari 1.200 bahan pangan Indonesia** berdasarkan data **Tabel Komposisi Pangan Indonesia (TKPI)**, kalkulasi berat bahan, nilai gizi makro, pencatatan menu harian, serta visualisasi dan ekspor laporan.
+Aplikasi ini mengintegrasikan **1.200+ database bahan pangan Indonesia (TKPI)**, perencanaan siklus menu 2 minggu, pemantauan suhu masakan & ruang penyimpanan, validasi kecukupan gizi (AKG) per kelompok sasaran, serta generator **4 laporan resmi Word (.docx) siap cetak ukuran A4**.
 
-> 🎯 **Goal:** Digitalisasi proses perhitungan dan pencatatan gizi agar lebih terstruktur, konsisten, dan efisien.
+> 🎯 **Goal:** Standardisasi dan otomatisasi perencanaan menu, kontrol keamanan pangan (suhu), serta pelaporan gizi SPPG dalam satu platform yang ringan dan mudah digunakan.
 
 ### 🌐 Live Demo
 
-🚀 **[NutriScale SPPG](https://nutriscale.streamlit.app)**
+🚀 **[Nutriscale SPPG Web Demo](https://nutriscale.streamlit.app)**
 
-Aplikasi dapat digunakan melalui browser desktop maupun perangkat mobile.
-
----
-
-## ✨ Key Features
-
-### 📝 Menu Planning & Ingredient Calculation
-
-* 🔎 **Smart Ingredient Search** — pencarian bahan pangan berdasarkan database TKPI.
-* ⚖️ **Gross & Net Weight Calculation** — perhitungan berat kotor dan berat bersih berdasarkan % BDD (Bagian yang Dapat Dimakan).
-* ✏️ **Interactive Portion Adjustment** — perubahan berat bahan secara langsung untuk menyesuaikan kebutuhan porsi.
-* 🧮 **Automatic Nutrition Calculation** — perhitungan nilai gizi berdasarkan berat bahan yang digunakan.
-
-### 📊 Nutrition Analysis & Daily Reporting
-
-* 📅 Filter laporan berdasarkan tanggal penyajian.
-* ⚡ Rekapitulasi energi harian.
-* 💪 Perhitungan protein.
-* 🥑 Perhitungan lemak.
-* 🍚 Perhitungan karbohidrat.
-* 📈 Visualisasi tren asupan energi.
-* 📤 Ekspor data ke **CSV dan Excel**.
-
-### 📚 Food Database Management
-
-NutriScale menyediakan database bahan pangan yang dapat dikelola secara langsung.
-
-* 🗃️ 1.200+ data bahan pangan Indonesia.
-* ➕ Penambahan bahan pangan baru.
-* ✏️ Editing nilai gizi.
-* 📊 Pengelolaan nilai gizi per 100 gram.
-* ⚖️ Pengelolaan % BDD.
-* 💾 Penyimpanan menggunakan SQLite.
-
-### 📱 Responsive & PWA-Ready
-
-NutriScale dirancang agar dapat digunakan pada berbagai perangkat:
-
-* 💻 Desktop / Laptop
-* 📱 Android
-* 🍎 iOS
-* 🌐 Browser modern
+*(Mendukung tampilan responsif untuk browser desktop maupun perangkat mobile).*
 
 ---
 
-## 🧠 Data & Calculation Workflow
+## ✨ Fitur Utama
 
-Secara umum, proses pengolahan data pada NutriScale mengikuti alur:
+### 📅 Perencanaan Siklus Menu 2 Minggu
+* **Matriks Siklus 10 Hari Kerja (Senin–Jumat):** Penyusunan menu Minggu Pertama dan Minggu Kedua berdasarkan komponen gizi standar (*Karbohidrat, Protein Hewani, Protein Nabati, Serat, dan Buah*).
+* **Smart TKPI Search & Perhitungan BDD:** Pencarian instan 1.200+ bahan pangan Indonesia dengan perhitungan otomatis `Berat Bersih = Berat Kotor × (%BDD / 100)`.
+* **Salin & Skalakan Porsi (*Copy Portion*):** Duplikasi susunan resep dari *Porsi Kecil* ke *Porsi Besar* dengan faktor pengali gramasi otomatis.
+* **Validasi % AKG Real-Time:** Pengecekan otomatis tingkat pemenuhan energi, protein, lemak, karbohidrat, dan serat terhadap standar AKG masing-masing kelompok sasaran (TK/PAUD, SD 1–3, SD 4–6, SMP, SMA, hingga B3).
+* **Pencari Bahan Pengganti Otomatis:** Rekomendasi 5 bahan pangan alternatif TKPI dengan profil energi dan protein terdekat.
+* **Kalkulator Belanja Massal:** Konversi otomatis kebutuhan bahan mentah ke satuan kilogram/liter berdasarkan jumlah penerima manfaat (`PK`, `PB`, dan `B3`).
 
-```text
-Food Database (TKPI)
-        ↓
-Ingredient Selection
-        ↓
-Gross Weight Input
-        ↓
-BDD Calculation
-        ↓
-Net Weight
-        ↓
-Nutrition Calculation
-        ↓
-Daily Nutrition Summary
-        ↓
-Visualization & Reporting
-```
+### 🌡️ Pemantauan Suhu & Keamanan Pangan Harian
+* **Log Suhu Makanan per Kloter:** Pencatatan waktu, suhu (°C), dan foto bukti termometer pada 2 titik kritis (**Proses Masak** dan **Masuk Ompreng**), lengkap dengan peringatan zona bahaya pangan (*danger zone*).
+* **Log Suhu Ruang (2x Sehari):** Pemantauan suhu Cek 1 & Cek 2 pada 4 titik standar (**Freezer**, **Chiller**, **Ruang Penyimpanan Kering**, dan **Ruang Penyimpanan Basah**) dengan deteksi ambang batas aman otomatis.
 
-Konsep dasar perhitungan berat bersih:
+### 📄 Generator 4 Laporan Resmi Word (.docx) Kertas A4
+Dilengkapi **Live Preview A4** di layar, kop surat resmi 2 logo (Instansi & Yayasan/SPPG), serta blok tanda tangan ganda (**Pengawas Gizi** & **Kepala SPPG**):
+1. **Laporan Harian Kandungan Gizi Makanan** (A4 Portrait — termasuk foto ompreng, rincian Porsi Kecil & Porsi Besar, serta evaluasi % kecukupan AKG).
+2. **Laporan Siklus Menu 2 Minggu** (A4 Landscape — tabel matriks Minggu Pertama & Minggu Kedua).
+3. **Laporan Harian Rekapitulasi Suhu Makanan** (A4 Portrait — tabel gabungan Proses Masak & Masuk Ompreng beserta lampiran foto termometer).
+4. **Diagram Pencatatan Suhu Ruang** (A4 Landscape — tabel rekap periode dilengkapi grafik tren suhu dan pita sorotan zona aman).
 
-```text
-Berat Bersih = Berat Kotor × (%BDD / 100)
-```
-
-Nilai gizi kemudian dihitung berdasarkan berat bersih bahan yang digunakan.
+### ⚙️ Profil SPPG & Manajemen Data Offline
+* Kustomisasi identitas yayasan, nama unit SPPG, alamat, pejabat penandatangan, serta unggah logo kop surat.
+* Pengelolaan standar AKG, database bahan pangan TKPI, serta fitur **Backup & Restore Database SQLite**.
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Programming Language
-
-* Python 3.10+
-
-### Framework
-
-* Streamlit
-
-### Data Processing
-
-* Pandas
-* OpenPyXL
-
-### Database
-
-* SQLite3
-
-### Deployment
-
-* Streamlit Community Cloud
+* **Bahasa Pemrograman:** Python 3.10+
+* **Antarmuka Web & Demo:** Streamlit (Custom Rose Pink Glassmorphism UI)
+* **Desktop Wrapper:** PyWebView & PyInstaller (Standalone Windows `.exe`)
+* **Pengolahan Data & Grafik:** Pandas, NumPy, Matplotlib, Pillow
+* **Generator Dokumen:** python-docx (A4 Portrait & Landscape)
+* **Database:** SQLite3
 
 ---
 
-## 📁 Project Structure
+## 📁 Struktur Proyek
 
 ```text
 nutriscale/
-│
-├── app.py              # Main Streamlit application
-├── database.py         # SQLite database initialization & management
-├── requirements.txt    # Python dependencies
-└── README.md           # Project documentation
+├── .streamlit/          # Konfigurasi tema Rose Pink Streamlit
+├── assets/              # Logo monogram Nutriscale (.png & .ico)
+├── dataset/             # Data sumber Tabel Komposisi Pangan Indonesia (TKPI)
+├── app.py               # Aplikasi utama (Web & Desktop UI)
+├── calculator.py        # Logika perhitungan BDD, % AKG, substitusi & belanja massal
+├── database.py          # Inisialisasi & migrasi skema database SQLite
+├── desktop.py           # Peluncur jendela aplikasi desktop native (PyWebView)
+├── exporter.py          # Generator 4 template laporan resmi Word (.docx)
+├── style.css            # Stylesheet kustom & komponen responsif
+├── build_exe.bat        # Skrip kompilasi aplikasi mandiri Windows (.exe)
+├── requirements.txt     # Daftar dependensi Python
+└── README.md            # Dokumentasi proyek
 ```
 
 ---
 
-## 🚀 Run Locally
+## 🚀 Cara Menjalankan Lokal
 
-### 1. Clone Repository
-
+### 1. Clone Repositori & Masuk ke Folder
 ```bash
 git clone https://github.com/rayrachman/nutriscale.git
 cd nutriscale
 ```
 
-### 2. Create Virtual Environment
-
-#### Windows
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-#### Linux / macOS
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-
+### 2. Instal Dependensi
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Initialize Database
-
-```bash
-python database.py
-```
-
-### 5. Run Application
-
+### 3. Jalankan Mode Web (Streamlit)
 ```bash
 streamlit run app.py
 ```
+Aplikasi akan terbuka di `http://localhost:8501`.
 
-The application will be available at:
-
-```text
-http://localhost:8501
-```
-
-### 6. Jalankan sebagai Aplikasi Desktop (Windows)
-
+### 4. Jalankan Mode Desktop Windows atau Build `.exe`
 ```bash
+# Menjalankan langsung sebagai aplikasi desktop
 python desktop.py
-```
 
-Server Streamlit berjalan di thread latar dan tampil di jendela native (pywebview).
-Untuk membangun satu berkas `Nutriscale.exe`:
-
-```bash
+# Mem-build menjadi satu file aplikasi mandiri (dist\Nutriscale.exe)
 build_exe.bat
 ```
-
-Hasil ada di `dist\Nutriscale.exe`; database & media dibuat otomatis di folder `data\` di samping exe.
-
----
-
-## 📦 Dependencies
-
-```text
-streamlit
-pandas
-openpyxl
-```
-
----
-
-## 🎯 Project Highlights
-
-| Area                  | Implementation            |
-| --------------------- | ------------------------- |
-| Data Processing       | Pandas                    |
-| Database Management   | SQLite                    |
-| Nutrition Calculation | Python                    |
-| Data Visualization    | Streamlit                 |
-| Data Export           | CSV & Excel               |
-| Web Application       | Streamlit                 |
-| Deployment            | Streamlit Community Cloud |
-| Responsive UI         | Desktop & Mobile          |
+*(Database `data\nutriscale.db` dan folder media foto akan dibuat otomatis secara permanen di samping file `Nutriscale.exe`).*
 
 ---
 
 ## 👨‍💻 Developer
 
-**Moch Rayhan Aulia Rachman**
-
-Information Technology → Data Science & Machine Learning
-
+**Moch Rayhan Aulia Rachman**  
+Information Technology → Data Science & Machine Learning  
 GitHub: [@rayrachman](https://github.com/rayrachman)
 
 ---
 
 ## 📌 Disclaimer
 
-NutriScale is a software project intended to support data management, calculation, and reporting workflows.
-
-The application does not replace professional judgment from qualified nutritionists or other healthcare professionals.
+Nutriscale adalah perangkat lunak pendukung manajemen data, perhitungan gizi, dan pelaporan operasional SPPG. Hasil perhitungan dalam aplikasi ini bertujuan membantu efisiensi kerja dan tidak menggantikan keputusan profesional ahli gizi maupun tenaga kesehatan yang berwenang.

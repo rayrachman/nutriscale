@@ -26,7 +26,7 @@ html, body, .stApp, [class*="css"] {
 }
 
 .block-container {
-    padding-top: 5.6rem !important;
+    padding-top: 1.1rem !important;
     padding-bottom: 4.5rem !important;
     max-width: 1280px !important;
 }
@@ -54,7 +54,17 @@ header[data-testid="stHeader"] {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
 }
 
-/* ---- Sidebar Modern ala Gizly ---- */
+/* ---- Sidebar Modern ---- */
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 0.6rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 1.1rem !important;
+}
+
 [data-testid="stSidebar"] {
     background: var(--bg-sidebar) !important;
     border-right: 1px solid var(--border-soft) !important;
@@ -138,12 +148,11 @@ header[data-testid="stHeader"] {
 }
 
 div[class*="st-key-floating_pill_header"] {
-    position: fixed !important;
+    position: sticky !important;
     top: 14px !important;
-    left: calc(21rem + 24px) !important;
-    right: 24px !important;
-    width: auto !important;
-    max-width: calc(100vw - 21rem - 48px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 18px !important;
     z-index: 995 !important;
     background: rgba(255, 255, 255, 0.78) !important;
     backdrop-filter: blur(18px) saturate(180%) !important;
@@ -152,7 +161,7 @@ div[class*="st-key-floating_pill_header"] {
     border-radius: 9999px !important;
     padding: 8px 20px !important;
     box-shadow: 0 8px 30px rgba(225, 29, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-    transition: all 0.25s ease !important;
+    box-sizing: border-box !important;
 }
 
 div[class*="st-key-floating_pill_header"] .page-title {

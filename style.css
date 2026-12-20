@@ -171,11 +171,15 @@ div[class*="st-key-floating_pill_header"] .page-subtitle {
     margin-top: 2px !important;
 }
 
-body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-floating_pill_header"] {
+/* Responsif saat sidebar ditutup (mendukung Streamlit lama & 1.66+ react-aria) */
+body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-floating_pill_header"],
+body:has([data-testid="stSidebar"] [aria-expanded="false"]) div[class*="st-key-floating_pill_header"],
+body:has([data-testid="stExpandSidebarButton"]) div[class*="st-key-floating_pill_header"] {
     left: 56px !important;
     right: 24px !important;
     max-width: calc(100vw - 80px) !important;
 }
+
 
 
 /* ---- Kartu Kontainer & KPI ---- */
@@ -692,7 +696,7 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
         gap: 8px !important;
     }
 
-    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(1) {
+        div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(1) {
         flex: 1 1 100% !important;
         width: 100% !important;
         min-width: 100% !important;
@@ -704,11 +708,27 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
         min-width: 110px !important;
     }
 
-    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(3),
+    /* Kolom 3 berisi ikon + panah popover sehingga butuh ~68px agar tidak terpotong */
+    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(3) {
+        flex: 0 0 68px !important;
+        width: 68px !important;
+        min-width: 68px !important;
+    }
+
+    /* Kolom 4 berisi ikon settings tunggal */
     div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(4) {
         flex: 0 0 46px !important;
         width: 46px !important;
         min-width: 46px !important;
+    }
+
+    /* Rapikan padding & posisi tengah tombol di dalam header mobile */
+    div[class*="st-key-floating_pill_header"] button {
+        padding: 0.35rem 0.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
     }
 }
 

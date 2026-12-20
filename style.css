@@ -177,13 +177,6 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
     max-width: calc(100vw - 80px) !important;
 }
 
-@media (max-width: 992px) {
-    div[class*="st-key-floating_pill_header"] {
-        left: 56px !important;
-        right: 16px !important;
-        max-width: calc(100vw - 72px) !important;
-    }
-}
 
 /* ---- Kartu Kontainer & KPI ---- */
 [data-testid="stVerticalBlockBorderWrapper"] {
@@ -646,7 +639,7 @@ body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-fl
 }
 
 /* ---- Responsif Mobile (Layar HP <= 768px) ---- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .stTabs [data-baseweb="tab-list"],
     [data-testid="stTabs"] [role="tablist"] {
         width: 100% !important;

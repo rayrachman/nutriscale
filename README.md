@@ -1,116 +1,120 @@
-# 🥗 Nutriscale SPPG — Platform Manajemen Operasional & Analisis Gizi
+# Nutriscale SPPG — Nutrition & Operations Management Platform
 
-**Nutriscale SPPG** adalah aplikasi web interaktif dan desktop offline berbasis **Python** yang dirancang untuk mendigitalisasi alur kerja harian ahli gizi dan tim operasional pada **Satuan Pelayanan Pemenuhan Gizi (SPPG)**.
+**Nutriscale SPPG** is a Python-based web and offline desktop application designed to digitize daily workflows for nutritionists and operational teams at **Satuan Pelayanan Pemenuhan Gizi (SPPG)**.
 
-Aplikasi ini mengintegrasikan **1.200+ database bahan pangan Indonesia (TKPI)**, perencanaan siklus menu 2 minggu, pemantauan suhu masakan & ruang penyimpanan, validasi kecukupan gizi (AKG) per kelompok sasaran, serta generator **4 laporan resmi Word (.docx) siap cetak ukuran A4**.
+The platform integrates **1,200+ Indonesian Food Composition Table (TKPI) records**, two-week menu cycle planning, food safety temperature monitoring, target-group Recommended Dietary Allowance (AKG) validation, and an automated generator for **four standardized print-ready A4 Microsoft Word (`.docx`) reports**.
 
-> 🎯 **Goal:** Standardisasi dan otomatisasi perencanaan menu, kontrol keamanan pangan (suhu), serta pelaporan gizi SPPG dalam satu platform yang ringan dan mudah digunakan.
+> **Objective:** Standardize and automate menu planning, food safety temperature control, and nutritional reporting for SPPG units within a lightweight, offline-capable platform.
 
-### 🌐 Live Demo
+### Live Demo
 
-🚀 **[Nutriscale SPPG Web Demo](https://nutriscale.streamlit.app)**
-
-*(Mendukung tampilan responsif untuk browser desktop maupun perangkat mobile).*
+- **[Nutriscale SPPG Web Demo](https://nutriscale.streamlit.app)** *(Responsive across desktop and mobile browsers)*
 
 ---
 
-## ✨ Fitur Utama
+## Key Features
 
-### 📅 Perencanaan Siklus Menu 2 Minggu
-* **Matriks Siklus 10 Hari Kerja (Senin–Jumat):** Penyusunan menu Minggu Pertama dan Minggu Kedua berdasarkan komponen gizi standar (*Karbohidrat, Protein Hewani, Protein Nabati, Serat, dan Buah*).
-* **Smart TKPI Search & Perhitungan BDD:** Pencarian instan 1.200+ bahan pangan Indonesia dengan perhitungan otomatis `Berat Bersih = Berat Kotor × (%BDD / 100)`.
-* **Salin & Skalakan Porsi (*Copy Portion*):** Duplikasi susunan resep dari *Porsi Kecil* ke *Porsi Besar* dengan faktor pengali gramasi otomatis.
-* **Validasi % AKG Real-Time:** Pengecekan otomatis tingkat pemenuhan energi, protein, lemak, karbohidrat, dan serat terhadap standar AKG masing-masing kelompok sasaran (TK/PAUD, SD 1–3, SD 4–6, SMP, SMA, hingga B3).
-* **Pencari Bahan Pengganti Otomatis:** Rekomendasi 5 bahan pangan alternatif TKPI dengan profil energi dan protein terdekat.
-* **Kalkulator Belanja Massal:** Konversi otomatis kebutuhan bahan mentah ke satuan kilogram/liter berdasarkan jumlah penerima manfaat (`PK`, `PB`, dan `B3`).
+### 1. Two-Week Menu Cycle Planning
+- **10-Workday Cycle Matrix (Monday–Friday):** Structure Week 1 and Week 2 menus across five standard nutritional components (*Carbohydrates, Animal Protein, Plant Protein, Fiber/Vegetables, and Fruit*).
+- **TKPI Search & Edible Portion (BDD) Calculation:** Instant lookup across 1,200+ Indonesian food items with automated net-weight calculation (`Net Weight = Gross Weight × (%BDD / 100)`).
+- **Portion Scaling & Duplication:** Copy menu compositions from *Small Portion (PK)* to *Large Portion (PB)* with automatic gram weight scaling factors.
+- **Real-Time % AKG Validation:** Automated evaluation of energy, protein, fat, carbohydrate, and fiber fulfillment against target-group AKG standards (Preschool/TK, Elementary Grades 1–3, Elementary Grades 4–6, Junior High, Senior High, and Pregnant/Lactating/Toddlers [B3]).
+- **Automated Ingredient Substitution:** Non-AI similarity matching that recommends the top five TKPI ingredient alternatives based on normalized energy and protein profiles per 100 g.
+- **Bulk Procurement Calculator:** Automatic conversion of daily raw ingredient requirements into kilograms and liters based on beneficiary counts (`PK`, `PB`, and `B3`).
 
-### 🌡️ Pemantauan Suhu & Keamanan Pangan Harian
-* **Log Suhu Makanan per Kloter:** Pencatatan waktu, suhu (°C), dan foto bukti termometer pada 2 titik kritis (**Proses Masak** dan **Masuk Ompreng**), lengkap dengan peringatan zona bahaya pangan (*danger zone*).
-* **Log Suhu Ruang (2x Sehari):** Pemantauan suhu Cek 1 & Cek 2 pada 4 titik standar (**Freezer**, **Chiller**, **Ruang Penyimpanan Kering**, dan **Ruang Penyimpanan Basah**) dengan deteksi ambang batas aman otomatis.
+### 2. Daily Food Safety & Temperature Monitoring
+- **Batch Food Temperature Logs:** Record timestamps, temperatures (°C), and thermometer photo evidence across two critical control points (**Cooking Process** and **Tray Portioning / Ompreng**) with automated danger-zone alerts (`< 60 °C`).
+- **Storage Room Temperature Logs (Twice Daily):** Track Session 1 and Session 2 readings across four standard storage zones (**Freezer**, **Chiller**, **Dry Storage**, and **Wet Storage**) with automated threshold validation.
 
-### 📄 Generator 4 Laporan Resmi Word (.docx) Kertas A4
-Dilengkapi **Live Preview A4** di layar, kop surat resmi 2 logo (Instansi & Yayasan/SPPG), serta blok tanda tangan ganda (**Pengawas Gizi** & **Kepala SPPG**):
-1. **Laporan Harian Kandungan Gizi Makanan** (A4 Portrait — termasuk foto ompreng, rincian Porsi Kecil & Porsi Besar, serta evaluasi % kecukupan AKG).
-2. **Laporan Siklus Menu 2 Minggu** (A4 Landscape — tabel matriks Minggu Pertama & Minggu Kedua).
-3. **Laporan Harian Rekapitulasi Suhu Makanan** (A4 Portrait — tabel gabungan Proses Masak & Masuk Ompreng beserta lampiran foto termometer).
-4. **Diagram Pencatatan Suhu Ruang** (A4 Landscape — tabel rekap periode dilengkapi grafik tren suhu dan pita sorotan zona aman).
+### 3. Automated A4 Word (`.docx`) Report Generator
+Includes an on-screen **Live A4 Preview**, dual-logo institutional letterheads, and dual signature blocks (**Nutrition Supervisor** and **Head of SPPG**):
+1. **Daily Nutritional Content Report** *(A4 Portrait)* — Includes tray photos, Small & Large Portion breakdowns, and % AKG adequacy evaluation.
+2. **Two-Week Menu Cycle Schedule** *(A4 Landscape)* — Structured Week 1 and Week 2 operational matrices.
+3. **Daily Food Temperature Recapitulation** *(A4 Portrait)* — Combined Cooking Process and Tray Portioning logs with embedded thermometer photos.
+4. **Storage Room Temperature Trend Report** *(A4 Landscape)* — Period recapitulation tables paired with temperature trend charts and highlighted safe-zone bands.
 
-### ⚙️ Profil SPPG & Manajemen Data Offline
-* Kustomisasi identitas yayasan, nama unit SPPG, alamat, pejabat penandatangan, serta unggah logo kop surat.
-* Pengelolaan standar AKG, database bahan pangan TKPI, serta fitur **Backup & Restore Database SQLite**.
-
----
-
-## 🛠️ Technology Stack
-
-* **Bahasa Pemrograman:** Python 3.10+
-* **Antarmuka Web & Demo:** Streamlit (Custom Rose Pink Glassmorphism UI)
-* **Desktop Wrapper:** PyWebView & PyInstaller (Standalone Windows `.exe`)
-* **Pengolahan Data & Grafik:** Pandas, NumPy, Matplotlib, Pillow
-* **Generator Dokumen:** python-docx (A4 Portrait & Landscape)
-* **Database:** SQLite3
+### 4. SPPG Profile & Offline Data Management
+- Customizable institution/foundation identity, SPPG unit name, address, signatories, and letterhead logos.
+- Editable AKG reference values, custom TKPI food entries, and built-in **SQLite Database Backup & Restore**.
 
 ---
 
-## 📁 Struktur Proyek
+## Technology Stack
+
+- **Language:** Python 3.10+
+- **Web Interface:** Streamlit (Custom CSS & Responsive Layout)
+- **Desktop Packaging:** PyWebView & PyInstaller (Standalone Windows Executable)
+- **Data Processing & Visualization:** Pandas, NumPy, Matplotlib, Pillow
+- **Document Generation:** python-docx (A4 Portrait & Landscape)
+- **Database:** SQLite3
+
+---
+
+## Project Structure
 
 ```text
 nutriscale/
-├── .streamlit/          # Konfigurasi tema Rose Pink Streamlit
-├── assets/              # Logo monogram Nutriscale (.png & .ico)
-├── dataset/             # Data sumber Tabel Komposisi Pangan Indonesia (TKPI)
-├── app.py               # Aplikasi utama (Web & Desktop UI)
-├── calculator.py        # Logika perhitungan BDD, % AKG, substitusi & belanja massal
-├── database.py          # Inisialisasi & migrasi skema database SQLite
-├── desktop.py           # Peluncur jendela aplikasi desktop native (PyWebView)
-├── exporter.py          # Generator 4 template laporan resmi Word (.docx)
-├── style.css            # Stylesheet kustom & komponen responsif
-├── build_exe.bat        # Skrip kompilasi aplikasi mandiri Windows (.exe)
-├── requirements.txt     # Daftar dependensi Python
-└── README.md            # Dokumentasi proyek
+├── .streamlit/          # Streamlit theme configuration
+├── assets/              # Application monogram logo (.png & .ico)
+├── dataset/             # Indonesian Food Composition Table (TKPI) source data
+├── app.py               # Main application interface (Web & Desktop)
+├── calculator.py        # BDD, % AKG, substitution, and bulk procurement logic
+├── database.py          # SQLite schema initialization and data access layer
+├── desktop.py           # Native desktop window launcher (PyWebView)
+├── exporter.py          # Automated A4 Word (.docx) report generator
+├── style.css            # Custom stylesheet and responsive breakpoints
+├── build_exe.bat        # Windows standalone executable build script
+├── requirements.txt     # Python dependencies
+└── README.md            # Project documentation
 ```
 
 ---
 
-## 🚀 Cara Menjalankan Lokal
+## Getting Started
 
-### 1. Clone Repositori & Masuk ke Folder
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/rayrachman/nutriscale.git
 cd nutriscale
 ```
 
-### 2. Instal Dependensi
+### 2. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Jalankan Mode Web (Streamlit)
+### 3. Run in Web Mode (Streamlit)
 ```bash
 streamlit run app.py
 ```
-Aplikasi akan terbuka di `http://localhost:8501`.
+The application will be accessible at `http://localhost:8501`.
 
-### 4. Jalankan Mode Desktop Windows atau Build `.exe`
+### 4. Run in Desktop Mode or Build Windows Executable
 ```bash
-# Menjalankan langsung sebagai aplikasi desktop
+# Launch directly as a desktop window
 python desktop.py
 
-# Mem-build menjadi satu file aplikasi mandiri (dist\Nutriscale.exe)
+# Build a standalone Windows executable (dist\Nutriscale.exe)
 build_exe.bat
 ```
-*(Database `data\nutriscale.db` dan folder media foto akan dibuat otomatis secara permanen di samping file `Nutriscale.exe`).*
+*(The local database `data\nutriscale.db` and uploaded media directory are generated automatically alongside `Nutriscale.exe` for persistent offline storage).*
 
 ---
 
-## 👨‍💻 Developer
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Developer
 
 **Moch Rayhan Aulia Rachman**  
-Information Technology → Data Science & Machine Learning  
+Information Technology — Data Science & Machine Learning  
 GitHub: [@rayrachman](https://github.com/rayrachman)
 
 ---
 
-## 📌 Disclaimer
+## Disclaimer
 
-Nutriscale adalah perangkat lunak pendukung manajemen data, perhitungan gizi, dan pelaporan operasional SPPG. Hasil perhitungan dalam aplikasi ini bertujuan membantu efisiensi kerja dan tidak menggantikan keputusan profesional ahli gizi maupun tenaga kesehatan yang berwenang.
+Nutriscale SPPG is a decision-support and operational reporting tool designed to assist nutritionists and SPPG teams. Automated nutritional calculations and substitution suggestions are intended to streamline workflow efficiency and do not replace the professional judgment of certified nutritionists or healthcare authorities.

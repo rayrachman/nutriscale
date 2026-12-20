@@ -1,14 +1,14 @@
 # Nutriscale SPPG — Nutrition & Operations Management Platform
 
-**Nutriscale SPPG** is a Python-based web and offline desktop application designed to digitize daily workflows for nutritionists and operational teams at **Satuan Pelayanan Pemenuhan Gizi (SPPG)**.
+**Nutriscale SPPG** is a Python and Streamlit web application designed to digitize daily operational workflows for nutritionists and teams at **Satuan Pelayanan Pemenuhan Gizi (SPPG)**.
 
 The platform integrates **1,200+ Indonesian Food Composition Table (TKPI) records**, two-week menu cycle planning, food safety temperature monitoring, target-group Recommended Dietary Allowance (AKG) validation, and an automated generator for **four standardized print-ready A4 Microsoft Word (`.docx`) reports**.
 
-> **Objective:** Standardize and automate menu planning, food safety temperature control, and nutritional reporting for SPPG units within a lightweight, offline-capable platform.
+> **Objective:** Standardize and automate menu planning, food safety temperature control, and nutritional reporting for SPPG units within an accessible, responsive web platform.
 
 ### Live Demo
 
-- **[Nutriscale SPPG Web Demo](https://nutriscale.streamlit.app)** *(Responsive across desktop and mobile browsers)*
+- **[Nutriscale SPPG Web Demo](https://streamlit.app)** *(Responsive across desktop and mobile browsers)*
 
 ---
 
@@ -33,7 +33,7 @@ Includes an on-screen **Live A4 Preview**, dual-logo institutional letterheads, 
 3. **Daily Food Temperature Recapitulation** *(A4 Portrait)* — Combined Cooking Process and Tray Portioning logs with embedded thermometer photos.
 4. **Storage Room Temperature Trend Report** *(A4 Landscape)* — Period recapitulation tables paired with temperature trend charts and highlighted safe-zone bands.
 
-### 4. SPPG Profile & Offline Data Management
+### 4. SPPG Profile & Data Management
 - Customizable institution/foundation identity, SPPG unit name, address, signatories, and letterhead logos.
 - Editable AKG reference values, custom TKPI food entries, and built-in **SQLite Database Backup & Restore**.
 
@@ -42,8 +42,7 @@ Includes an on-screen **Live A4 Preview**, dual-logo institutional letterheads, 
 ## Technology Stack
 
 - **Language:** Python 3.10+
-- **Web Interface:** Streamlit (Custom CSS & Responsive Layout)
-- **Desktop Packaging:** PyWebView & PyInstaller (Standalone Windows Executable)
+- **Web Framework:** Streamlit (Custom CSS & Responsive Layout)
 - **Data Processing & Visualization:** Pandas, NumPy, Matplotlib, Pillow
 - **Document Generation:** python-docx (A4 Portrait & Landscape)
 - **Database:** SQLite3
@@ -57,14 +56,13 @@ nutriscale/
 ├── .streamlit/          # Streamlit theme configuration
 ├── assets/              # Application monogram logo (.png & .ico)
 ├── dataset/             # Indonesian Food Composition Table (TKPI) source data
-├── app.py               # Main application interface (Web & Desktop)
+├── app.py               # Main Streamlit web application
 ├── calculator.py        # BDD, % AKG, substitution, and bulk procurement logic
 ├── database.py          # SQLite schema initialization and data access layer
-├── desktop.py           # Native desktop window launcher (PyWebView)
 ├── exporter.py          # Automated A4 Word (.docx) report generator
 ├── style.css            # Custom stylesheet and responsive breakpoints
-├── build_exe.bat        # Windows standalone executable build script
 ├── requirements.txt     # Python dependencies
+├── LICENSE              # MIT License
 └── README.md            # Project documentation
 ```
 
@@ -74,7 +72,7 @@ nutriscale/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/rayrachman/nutriscale.git
+git clone https://github.com
 cd nutriscale
 ```
 
@@ -83,21 +81,11 @@ cd nutriscale
 pip install -r requirements.txt
 ```
 
-### 3. Run in Web Mode (Streamlit)
+### 3. Run the Application
 ```bash
 streamlit run app.py
 ```
-The application will be accessible at `http://localhost:8501`.
-
-### 4. Run in Desktop Mode or Build Windows Executable
-```bash
-# Launch directly as a desktop window
-python desktop.py
-
-# Build a standalone Windows executable (dist\Nutriscale.exe)
-build_exe.bat
-```
-*(The local database `data\nutriscale.db` and uploaded media directory are generated automatically alongside `Nutriscale.exe` for persistent offline storage).*
+The application will open automatically in your default browser at `http://localhost:8501`.
 
 ---
 
@@ -111,7 +99,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 **Moch Rayhan Aulia Rachman**  
 Information Technology — Data Science & Machine Learning  
-GitHub: [@rayrachman](https://github.com/rayrachman)
+GitHub: [@rayrachman](https://github.com)
 
 ---
 

@@ -642,7 +642,6 @@ body:has([data-testid="stExpandSidebarButton"]) div[class*="st-key-floating_pill
     margin-top: 10px;
 }
 
-/* ---- Responsif Mobile (Layar HP <= 768px) ---- */
 /* ---- Responsif Mobile & Tablet (Layar <= 1024px) ---- */
 @media (max-width: 1024px) {
     .stTabs [data-baseweb="tab-list"],
@@ -659,16 +658,18 @@ body:has([data-testid="stExpandSidebarButton"]) div[class*="st-key-floating_pill
     .a4-sheet { padding: 16px !important; }
     .a4-kop { flex-direction: column; }
 
-    /* Kembalikan padding atas normal agar tidak kosong melompong */
+    /* Beri ruang atas yang pas untuk tombol >> di pojok kiri atas agar tidak menabrak kartu header */
     .block-container {
-        padding-top: 1.2rem !important;
+        padding-top: 3.3rem !important;
         padding-left: 1rem !important;
         padding-right: 1rem !important;
     }
 
-    /* Ubah kapsul melayang menjadi kartu persegi membulat normal (bukan oval 9999px) */
+    /* Kartu header rata penuh sejajar dengan kartu konten di bawahnya */
     div[class*="st-key-floating_pill_header"],
-    body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-floating_pill_header"] {
+    body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-floating_pill_header"],
+    body:has([data-testid="stSidebar"] [aria-expanded="false"]) div[class*="st-key-floating_pill_header"],
+    body:has([data-testid="stExpandSidebarButton"]) div[class*="st-key-floating_pill_header"] {
         position: relative !important;
         top: auto !important;
         left: auto !important;
@@ -676,27 +677,39 @@ body:has([data-testid="stExpandSidebarButton"]) div[class*="st-key-floating_pill
         width: 100% !important;
         max-width: 100% !important;
         border-radius: 16px !important;
-        padding: 14px 16px !important;
-        margin-bottom: 16px !important;
+        padding: 16px !important;
+        margin: 0 0 16px 0 !important;
         z-index: 1 !important;
+        box-sizing: border-box !important;
     }
 
-    /* Izinkan subjudul tampil penuh tanpa terpotong di layar sempit */
+    /* Judul & subjudul terbungkus rapi dalam kotak, dengan jarak lega sebelum baris tombol */
+    div[class*="st-key-floating_pill_header"] .page-title {
+        white-space: normal !important;
+        font-size: 18px !important;
+        line-height: 1.25 !important;
+    }
+
     div[class*="st-key-floating_pill_header"] .page-subtitle {
         white-space: normal !important;
         overflow: visible !important;
         text-overflow: unset !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        margin-top: 4px !important;
+        margin-bottom: 10px !important;
     }
 
-    /* Susun judul di baris 1, dan 3 tombol kanan sejajar di baris 2 */
+    /* Susun judul di baris 1, dan 3 tombol sejajar rapi di baris 2 */
     div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] {
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: wrap !important;
         gap: 8px !important;
+        width: 100% !important;
     }
 
-        div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(1) {
+    div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(1) {
         flex: 1 1 100% !important;
         width: 100% !important;
         min-width: 100% !important;
@@ -708,27 +721,33 @@ body:has([data-testid="stExpandSidebarButton"]) div[class*="st-key-floating_pill
         min-width: 110px !important;
     }
 
-    /* Kolom 3 berisi ikon + panah popover sehingga butuh ~68px agar tidak terpotong */
     div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(3) {
-        flex: 0 0 68px !important;
-        width: 68px !important;
-        min-width: 68px !important;
+        flex: 0 0 74px !important;
+        width: 74px !important;
+        min-width: 74px !important;
     }
 
-    /* Kolom 4 berisi ikon settings tunggal */
     div[class*="st-key-floating_pill_header"] [data-testid="stHorizontalBlock"] > div:nth-child(4) {
         flex: 0 0 46px !important;
         width: 46px !important;
         min-width: 46px !important;
     }
 
-    /* Rapikan padding & posisi tengah tombol di dalam header mobile */
+    div[class*="st-key-floating_pill_header"] .stButton > button,
+    div[class*="st-key-floating_pill_header"] [data-testid="stPopover"] > button,
     div[class*="st-key-floating_pill_header"] button {
-        padding: 0.35rem 0.5rem !important;
+        padding: 0.35rem 0.45rem !important;
+        min-width: 0 !important;
+        width: 100% !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: 100% !important;
+        gap: 2px !important;
+    }
+
+    [data-testid="stMarkdownContainer"] h5 {
+        font-size: 15px !important;
+        line-height: 1.3 !important;
     }
 }
 

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 import calculator as calc
 import database as db
@@ -29,6 +30,36 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+components.html(
+    """
+    <script>
+    (function() {
+        const doc = window.parent.document;
+        function syncHeader() {
+            if (window.parent.innerWidth <= 1024) return;
+            const header = doc.querySelector('div[class*="st-key-floating_pill_header"]');
+            const main = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+            if (!header || !main) return;
+            const rect = main.getBoundingClientRect();
+            const pad = 24;
+            header.style.left = (rect.left + pad) + 'px';
+            header.style.width = Math.max(320, rect.width - pad * 2) + 'px';
+            header.style.right = 'auto';
+        }
+        const ro = new ResizeObserver(syncHeader);
+        const target = doc.querySelector('[data-testid="stAppViewContainer"]') || doc.body;
+        ro.observe(target);
+        const mainEl = doc.querySelector('[data-testid="stMain"]');
+        if (mainEl) ro.observe(mainEl);
+        window.parent.addEventListener('resize', syncHeader);
+        setInterval(syncHeader, 300);
+        syncHeader();
+    })();
+    </script>
+    """,
+    height=0,
+    width=0,
+)
 
 
 # ---------------------------------------------------------------------------

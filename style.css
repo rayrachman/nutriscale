@@ -1,0 +1,670 @@
+/* style.css — tema Rose Pink Enterprise Nutriscale SPPG */
+
+:root {
+    --rose: #E11D48;
+    --rose-dark: #BE123C;
+    --rose-soft: #F43F5E;
+    --bg-main: #FFF5F7;        /* Latar utama Soft Blush Pink lembut */
+    --bg-sidebar: #FCE7F3;     /* Sidebar Pastel Pink manis */
+    --pink-50: #FBCFE8;
+    --pink-100: #F9A8D4;
+    --border-soft: #FBCFE8;
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --card-shadow: 0 4px 16px rgba(225, 29, 72, 0.06);
+    --tosca: #0F766E;
+    --biru: #1D4ED8;
+}
+
+html, body, .stApp, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.stApp {
+    background: var(--bg-main) !important;
+    color: var(--ink);
+}
+
+.block-container {
+    padding-top: 5.6rem !important;
+    padding-bottom: 4.5rem !important;
+    max-width: 1280px !important;
+}
+
+/* ---- Sembunyikan elemen bawaan Streamlit (tombol buka sidebar tetap tampil) ---- */
+#MainMenu, footer, [data-testid="stDecoration"],
+[data-testid="stStatusWidget"], [data-testid="stAppDeployButton"] {
+    display: none !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: auto !important;
+    pointer-events: none;
+}
+
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"] {
+    pointer-events: auto !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 10px !important;
+    color: var(--rose) !important;
+    margin: 10px 0 0 10px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ---- Sidebar Modern ala Gizly ---- */
+[data-testid="stSidebar"] {
+    background: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-soft) !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.2rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+/* ---- Hapus total lingkaran radio bawaan Streamlit di sidebar ---- */
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child,
+[data-testid="stSidebar"] [data-testid="stRadio"] div[data-baseweb="radio"] > div:first-child,
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label[data-baseweb="radio"] > div:first-of-type,
+[data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label {
+    display: flex !important;
+    align-items: center !important;
+    padding: 10px 14px !important;
+    margin-bottom: 4px !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    border: none !important;
+    transition: all 0.18s ease !important;
+    cursor: pointer !important;
+    width: 100%;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label p {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #4B5563 !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover {
+    background: rgba(225, 29, 72, 0.08) !important;
+}
+
+/* Item aktif dengan gradasi Rose Pink & teks putih kontras */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%) !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p,
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) span {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.sidebar-info-card {
+    background: #FDF2F8;
+    border: 1px solid var(--pink-100);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 16px;
+}
+
+/* ---- Pil Header Melayang (Fixed Glassmorphism) ---- */
+.page-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 2px 0 0 0;
+}
+
+div[class*="st-key-floating_pill_header"] {
+    position: fixed !important;
+    top: 14px !important;
+    left: calc(21rem + 24px) !important;
+    right: 24px !important;
+    width: auto !important;
+    max-width: calc(100vw - 21rem - 48px) !important;
+    z-index: 995 !important;
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid rgba(251, 207, 232, 0.9) !important;
+    border-radius: 9999px !important;
+    padding: 8px 20px !important;
+    box-shadow: 0 8px 30px rgba(225, 29, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.25s ease !important;
+}
+
+div[class*="st-key-floating_pill_header"] .page-title {
+    font-size: 16.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+div[class*="st-key-floating_pill_header"] .page-subtitle {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    margin-top: 2px !important;
+}
+
+body:has([data-testid="stSidebar"][aria-expanded="false"]) div[class*="st-key-floating_pill_header"] {
+    left: 56px !important;
+    right: 24px !important;
+    max-width: calc(100vw - 80px) !important;
+}
+
+@media (max-width: 992px) {
+    div[class*="st-key-floating_pill_header"] {
+        left: 56px !important;
+        right: 16px !important;
+        max-width: calc(100vw - 72px) !important;
+    }
+}
+
+/* ---- Kartu Kontainer & KPI ---- */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    padding: 8px 6px;
+}
+
+.kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    padding: 14px 16px;
+    height: 100%;
+}
+
+.kpi-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin: 4px 0 6px;
+}
+
+.kpi-value span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+/* ---- Tombol ---- */
+.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
+    border-radius: 9999px !important;
+    border: 1px solid var(--border-soft) !important;
+    background: #FFFFFF !important;
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+    padding: 0.4rem 1.1rem !important;
+    transition: all 0.18s ease;
+}
+
+.stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"],
+.stFormSubmitButton > button {
+    background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.22) !important;
+}
+
+.stButton > button[kind="primary"]:hover, .stDownloadButton > button[kind="primary"]:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+/* ---- Segmented Pill Tabs Modern (Streamlit 1.66+ react-aria) ---- */
+[data-testid="stTabs"] [role="tablist"] {
+    gap: 4px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #F3E8EE !important;
+    padding: 5px !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    border-bottom: none !important;
+    overflow: hidden;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"] {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px 18px !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+    color: #6B7280 !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    transition: all 0.18s ease;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"] p {
+    color: inherit !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    margin: 0 !important;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"]:hover {
+    color: var(--rose) !important;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28) !important;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"] p,
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"] span {
+    color: #FFFFFF !important;
+}
+
+/* Garis bawah aktif bawaan react-aria dimatikan total */
+[data-testid="stTabs"] .react-aria-SelectionIndicator {
+    display: none !important;
+}
+
+[data-testid="stTabs"] [data-testid="stTabPanel"] {
+    padding-top: 0.9rem !important;
+}
+
+/* ---- Segmented Pill Tabs Modern (baseweb, Streamlit < 1.66) ---- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    background: #F3E8EE !important;
+    padding: 5px !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: inset 0 0 0 1px rgba(251, 207, 232, 0.7);
+}
+
+.stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"] {
+    border-radius: 9999px !important;
+    border: none !important;
+    padding: 6px 18px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    color: #6B7280 !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    transition: all 0.18s ease;
+}
+
+.stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"] p {
+    color: inherit !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+}
+
+.stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"]:hover {
+    color: var(--rose) !important;
+}
+
+.stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28) !important;
+}
+
+.stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] p,
+.stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] span {
+    color: #FFFFFF !important;
+}
+
+/* Hilangkan garis bawah abu-abu panjang & highlight bawaan tabs */
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+    background: transparent !important;
+    height: 0 !important;
+}
+
+.stTabs [data-baseweb="tab-panel"] {
+    padding-top: 0.9rem !important;
+}
+
+/* ---- Kotak Input Form Modern (Streamlit 1.66+ react-aria) ---- */
+[data-testid="stTextInputRootElement"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stDateInputField"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stSelectbox"] .react-aria-ComboBox > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #FBCFE8 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+}
+
+[data-testid="stTextInputRootElement"] input,
+[data-testid="stNumberInputContainer"] input,
+[data-testid="stDateInputField"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stSelectbox"] .react-aria-ComboBox input {
+    background: transparent !important;
+    color: var(--ink) !important;
+    outline: none !important;
+}
+
+[data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stDateInputField"]:focus-within,
+[data-testid="stTextAreaRootElement"]:focus-within,
+[data-testid="stSelectbox"] .react-aria-ComboBox > div:focus-within {
+    border-color: #F43F5E !important;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16) !important;
+}
+
+/* ---- Kotak Input Form Modern (baseweb, Streamlit < 1.66) ---- */
+[data-testid="stTextInput"] div[data-baseweb="input"],
+[data-testid="stNumberInput"] div[data-baseweb="input"],
+[data-testid="stDateInput"] div[data-baseweb="input"],
+[data-testid="stTimeInput"] div[data-baseweb="input"],
+[data-testid="stTextArea"] div[data-baseweb="textarea"],
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #FBCFE8 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"] input,
+[data-testid="stNumberInput"] div[data-baseweb="input"] input,
+[data-testid="stDateInput"] div[data-baseweb="input"] input,
+[data-testid="stTimeInput"] div[data-baseweb="input"] input,
+[data-testid="stTextArea"] div[data-baseweb="textarea"] textarea {
+    background: transparent !important;
+    color: var(--ink) !important;
+}
+
+/* Fokus lembut Rose Pink */
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stNumberInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stDateInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stTimeInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within,
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+    border-color: #F43F5E !important;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16) !important;
+}
+
+/* ---- Radio sidebar Streamlit 1.66+ (react-aria): tanpa lingkaran bulat ---- */
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] {
+    gap: 4px !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"] {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: all 0.18s ease !important;
+}
+
+/* Buang lingkaran radio (wrapper + titik) — sisakan hanya ikon & teks menu */
+[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:first-child {
+    display: none !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"] p {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #4B5563 !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover {
+    background: rgba(225, 29, 72, 0.08) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"],
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) {
+    background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%) !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] p,
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] span,
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) p,
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) span {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* ---- Live Preview Kertas A4 ---- */
+.a4-sheet {
+    box-sizing: border-box;
+    max-width: 840px;
+    margin: 16px auto 0;
+    background: #FFFFFF;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+    border-radius: 4px;
+    color: #111827;
+    font-family: 'Calibri', 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.a4-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.a4-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.a4-kop-teks {
+    flex: 1;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.a4-kop-teks b { font-size: 13px; letter-spacing: 0.2px; }
+
+.a4-unit {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin: 2px 0;
+}
+
+.a4-alamat { font-size: 10.5px; }
+
+.a4-garis {
+    border: 0;
+    border-top: 3px double #111827;
+    margin: 6px 0 10px;
+}
+
+.a4-judul {
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+}
+
+.a4-sub {
+    text-align: center;
+    font-weight: 700;
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+
+.a4-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    margin: 8px 0 4px;
+}
+
+.a4-meta .a4-kanan { text-align: right; }
+.a4-meta .tebal { font-weight: 700; }
+
+.a4-subjudul {
+    font-weight: 800;
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+    margin-top: 12px;
+}
+
+.a4-catatan {
+    font-size: 10.5px;
+    color: #374151;
+    margin-top: 8px;
+}
+
+.a4-catatan.tebal { font-weight: 700; }
+
+.a4-tabel {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+.a4-tabel th,
+.a4-tabel td {
+    border: 1px solid #9CA3AF;
+    padding: 3px 4px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 10px;
+    word-break: break-word;
+}
+
+.a4-tabel th {
+    background: var(--tosca);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.a4-tabel tr.a4-bar th {
+    background: var(--tosca);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.a4-tabel tr.a4-kolom th {
+    background: #F3F4F6;
+    color: #111827;
+}
+
+.a4-tabel th.a4-biru { background: var(--tosca); }
+.a4-tabel th.a4-biru2 { background: var(--biru); }
+
+.a4-tabel td.kiri { text-align: left; }
+.a4-tabel td.tebal { font-weight: 700; }
+.a4-tabel td.a4-sel-foto { padding: 4px; width: 56px; }
+
+.a4-foto {
+    display: block;
+    width: 100%;
+    max-width: 52px;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.a4-thumb {
+    display: block;
+    width: 46px;
+    height: 32px;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+.a4-tabel tr.a4-total td { background: #F3F4F6; font-weight: 700; }
+.a4-tabel tr.a4-kebutuhan td { background: #F0FDFA; font-weight: 700; }
+.a4-tabel tr.a4-persen td { color: #0F766E; font-weight: 600; }
+.a4-tabel td.a4-bahaya { background: #FEE2E2; color: #991B1B; font-weight: 700; }
+
+.a4-grafik {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ---- Responsif Mobile (Layar HP <= 768px) ---- */
+@media (max-width: 768px) {
+    .stTabs [data-baseweb="tab-list"],
+    [data-testid="stTabs"] [role="tablist"] {
+        width: 100% !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .stTabs [data-baseweb="tab-list"] button[data-baseweb="tab"],
+    [data-testid="stTabs"] [data-testid="stTab"] {
+        flex: 1 0 auto !important;
+        padding: 6px 10px !important;
+    }
+    .a4-sheet { padding: 16px !important; }
+    .a4-kop { flex-direction: column; }
+}
+
+.app-footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 18px 0 4px;
+}

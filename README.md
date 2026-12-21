@@ -8,7 +8,7 @@ The platform integrates **1,200+ Indonesian Food Composition Table (TKPI) record
 
 ### Live Demo
 
-- **[Nutriscale SPPG Web Demo](https://streamlit.app)** *(Responsive across desktop and mobile browsers)*
+- **[Nutriscale SPPG Web Demo](https://nutriscale.streamlit.app)** *(Responsive across desktop and mobile browsers)*
 
 ---
 

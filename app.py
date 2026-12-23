@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
+import ai_agent
 import calculator as calc
 import database as db
 import exporter
@@ -78,7 +79,7 @@ def kpi(judul: str, nilai, satuan: str = "", bawah: str = "") -> str:
 
 def hero(judul: str, subjudul: str):
     with st.container(key="floating_pill_header"):
-        c_title, c_help, c_info, c_set = st.columns([5.2, 1.3, 0.75, 0.55], vertical_alignment="center", gap="small")
+        c_title, c_help, c_set = st.columns([5.2, 1.3, 0.55], vertical_alignment="center", gap="small")
         with c_title:
             st.markdown(
                 f'<div class="page-title">{judul}</div>'
@@ -91,8 +92,7 @@ def hero(judul: str, subjudul: str):
                 st.caption("1. Atur identitas SPPG & logo kop surat melalui ikon gerigi di pojok kanan.")
                 st.caption("2. Susun menu 2 minggu pada menu **Rencana**.")
                 st.caption("3. Catat suhu masakan & ruang pada menu **Hari ini**, lalu cetak di **Laporan**.")
-        with c_info:
-            with st.popover(":material/help:", use_container_width=True):
+                st.divider()
                 st.markdown("**Standar Keamanan Pangan**")
                 st.caption("• Suhu ompreng panas: ≥ 60 °C")
                 st.caption("• Freezer: ≤ -18 °C | Chiller: 0–5 °C")
@@ -790,6 +790,105 @@ def halaman_pengaturan():
 
 
 # ---------------------------------------------------------------------------
+# Halaman Asisten AI — RAG gizi/pedoman + input otomatis via chat
+# ---------------------------------------------------------------------------
+
+def widget_asisten_ai():
+    """Chat AI mengambang (gaya landing page) — tombol chat di kanan bawah, tampil di semua halaman."""
+    chat = st.session_state.setdefault("ai_chat", [])
+    buka = st.session_state.setdefault("ai_open", False)
+
+    def kirim(teks: str):
+        chat.append({"role": "user", "content": teks})
+        with st.spinner("Asisten AI sedang berpikir…"):
+            hasil = ai_agent.tanya(teks)
+        if hasil["tool"]:
+            st.session_state["ai_pending"] = hasil["tool"]
+            chat.append({"role": "assistant",
+                         "content": f"Perintah `{hasil['tool']['tool']}` terdeteksi — periksa pratinjau "
+                                    "parameter lalu klik **Konfirmasi & Simpan**."})
+        else:
+            chat.append({"role": "assistant", "content": hasil["jawaban"]})
+
+    if buka:
+        with st.container(key="ai_float_panel"):
+            c_head, c_close = st.columns([5, 1], vertical_alignment="center", gap="small")
+            c_head.markdown(
+                '<div class="ai-panel-title"><span class="ai-panel-dot"></span>Nutriscale AI Assistant</div>'
+                '<div class="ai-panel-sub">Custom SLM · TKPI &amp; Pedoman SPPG</div>',
+                unsafe_allow_html=True,
+            )
+            if c_close.button("✕", key="ai_close", help="Tutup chat"):
+                st.session_state["ai_open"] = False
+                st.rerun()
+
+            with st.container(key="ai_float_msgs"):
+                if not chat:
+                    st.markdown(
+                        '<div class="ai-greet">Halo! Saya asisten AI <strong>Nutriscale SPPG</strong>. '
+                        'Tanyakan kandungan gizi bahan pangan TKPI, batas suhu aman SPPG, atau cara '
+                        'penggunaan aplikasi.</div>',
+                        unsafe_allow_html=True,
+                    )
+                for m in chat:
+                    with st.chat_message(m["role"]):
+                        st.markdown(m["content"])
+
+                pending = st.session_state.get("ai_pending")
+                if pending:
+                    ok, pesan, aksi = ai_agent.validasi_tool(pending)
+                    st.markdown(f"**Pratinjau perintah · `{pending['tool']}`**")
+                    st.json(aksi if ok else pending.get("args"))
+                    if ok:
+                        st.success(pesan)
+                    else:
+                        st.error(pesan)
+                    c1, c2 = st.columns(2)
+                    if c1.button(":material/save: Konfirmasi & Simpan", type="primary",
+                                 disabled=not ok, width="stretch", key="ai_confirm"):
+                        berhasil, hasil = ai_agent.eksekusi_tool(pending)
+                        st.session_state["ai_pending"] = None
+                        chat.append({"role": "assistant",
+                                     "content": ("✅ " if berhasil else "⚠️ ") + hasil})
+                        st.rerun()
+                    if c2.button("Batalkan", width="stretch", key="ai_cancel"):
+                        st.session_state["ai_pending"] = None
+                        chat.append({"role": "assistant",
+                                     "content": "Dibatalkan — tidak ada data yang ditulis."})
+                        st.rerun()
+
+            kolom = st.columns(3)
+            saran = (
+                ("Suhu Aman", "Berapa batas suhu aman ompreng dan freezer SPPG?"),
+                ("Gizi Tempe", "Berapa gizi 100g tempe?"),
+                ("4 Laporan", "Apa saja 4 laporan Word A4 di Nutriscale?"),
+            )
+            for i, (col, (label, teks)) in enumerate(zip(kolom, saran), 1):
+                if col.button(label, key=f"ai_chip_{i}", width="stretch"):
+                    kirim(teks)
+                    st.rerun()
+
+            with st.form("ai_chat_form", clear_on_submit=True):
+                c1, c2 = st.columns([4.2, 1.2])
+                teks = c1.text_input("Pertanyaan atau perintah", label_visibility="collapsed",
+                                     placeholder="Tulis pertanyaan gizi atau perintah input menu/suhu…")
+                kirim_btn = c2.form_submit_button("Kirim", width="stretch")
+            if kirim_btn and teks.strip():
+                kirim(teks.strip())
+                st.rerun()
+
+            if chat and st.button("Bersihkan riwayat", key="ai_reset"):
+                st.session_state["ai_chat"] = []
+                st.session_state["ai_pending"] = None
+                st.rerun()
+
+    if st.button("✕ Tutup Asisten AI" if buka else ":material/smart_toy: Tanya Nutriscale AI",
+                 key="ai_fab", type="primary"):
+        st.session_state["ai_open"] = not buka
+        st.rerun()
+
+
+# ---------------------------------------------------------------------------
 # Navigasi
 # ---------------------------------------------------------------------------
 
@@ -853,6 +952,8 @@ elif "Laporan" in pilihan:
 elif "Pangan" in pilihan:
     # Membuka halaman pengaturan/database pangan
     halaman_pengaturan()
+
+widget_asisten_ai()
 
 st.markdown(
     '<div class="app-footer">Nutriscale SPPG · Dikembangkan untuk Ahli Gizi SPPG · '

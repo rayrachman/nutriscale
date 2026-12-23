@@ -808,7 +808,8 @@ def widget_asisten_ai():
                          "content": f"Perintah `{hasil['tool']['tool']}` terdeteksi — periksa pratinjau "
                                     "parameter lalu klik **Konfirmasi & Simpan**."})
         else:
-            chat.append({"role": "assistant", "content": hasil["jawaban"]})
+            chat.append({"role": "assistant", "content": hasil["jawaban"],
+                         "engine": hasil.get("engine", ""), "detail": hasil.get("detail", "")})
 
     if buka:
         with st.container(key="ai_float_panel"):
@@ -833,6 +834,9 @@ def widget_asisten_ai():
                 for m in chat:
                     with st.chat_message(m["role"]):
                         st.markdown(m["content"])
+                        if m["role"] == "assistant" and m.get("engine"):
+                            st.caption(f"Engine: {m['engine']}" +
+                                       (f" · {m['detail']}" if m.get("detail") else ""))
 
                 pending = st.session_state.get("ai_pending")
                 if pending:

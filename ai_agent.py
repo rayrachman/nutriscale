@@ -19,6 +19,7 @@ OLLAMA_TIMEOUT = 0.4  # detik — di cloud tidak ada Ollama, koneksi localhost l
 HF_MODEL_CUSTOM = "rayrachman/nutriscale-sppg-3b-gguf"
 HF_MODELS = (HF_MODEL_CUSTOM, "Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-3B-Instruct")
 _hf_model_terakhir = None  # model HF yang terakhir berhasil → dicoba pertama di request berikutnya
+_hf_error = ""  # alasan kegagalan terakhir (ditampilkan di UI agar mudah didiagnosis)
 
 # Identik dengan system prompt fine-tuning rayrachman/nutriscale-sppg-3b-gguf.
 SYSTEM_PROMPT = (
@@ -57,7 +58,8 @@ PEDOMAN = (
     (("suhu", "ruang", "freezer", "chiller", "kering", "basah", "gudang"),
      "[PEDOMAN] Suhu ruang penyimpanan dicek 2x sehari: Freezer <= -18 °C, Chiller 0–5 °C, "
      "Gudang Kering <= 25 °C, Gudang Basah 10–15 °C."),
-    (("akg", "gizi", "kelompok", "porsi", "kalori", "protein", "serat"),
+    (("akg", "kelompok sasaran", "kelompok umur", "porsi kecil", "porsi besar", "kebutuhan gizi",
+      "angka kecukupan"),
      "[PEDOMAN] Kelompok sasaran AKG di Nutriscale: Porsi Kecil (TK/PAUD & SD 1–3), "
      "Porsi Besar (SD 4–6, SMP, SMA), dan B3 (Bumil, Busui, Balita)."),
     (("laporan", "word", "cetak", "docx"),
@@ -66,13 +68,21 @@ PEDOMAN = (
 )
 
 
+KATA_UMUM = {
+    "berapa", "apakah", "bagaimana", "kalori", "kalorinya", "kandungan", "gizi", "gizinya",
+    "dalam", "untuk", "yang", "atau", "setiap", "saya", "tahu", "tentang", "saja", "gram",
+    "makanan", "bahan", "dari", "pada", "dengan", "bisa", "tolong", "sebutkan", "jelaskan",
+    "nilai", "tinggi", "rendah", "baik", "berat", "porsi", "adalah", "secara", "saja",
+}
+
+
 def konteks_lokal(pertanyaan: str) -> str:
     """Pedoman relevan + baris TKPI (format sama dengan data latih) dari database.cari_bahan_pangan."""
     q = pertanyaan.lower()
     bagian = [teks for kunci, teks in PEDOMAN if any(k in q for k in kunci)]
     dilihat = set()
     for kata in re.findall(r"[A-Za-z]+", pertanyaan):
-        if len(kata) < 4:
+        if len(kata) < 4 or kata.lower() in KATA_UMUM:
             continue
         for b in db.cari_bahan_pangan(kata, 2):
             if b["id"] in dilihat:
@@ -132,9 +142,11 @@ def _panggil_ollama(pesan_user: str) -> str:
 
 def _panggil_hf(pesan_user: str) -> tuple[str, str]:
     """Cloud inference via InferenceClient: model custom dulu, lalu Qwen 7B/3B bila tidak didukung/sibuk."""
-    global _hf_model_terakhir
+    global _hf_model_terakhir, _hf_error
+    _hf_error = ""
     token = _token_hf()
     if not token:
+        _hf_error = "HF_TOKEN belum diset di Secrets/ENV"
         return "", ""
     from huggingface_hub import InferenceClient
 
@@ -153,8 +165,13 @@ def _panggil_hf(pesan_user: str) -> tuple[str, str]:
             if teks:
                 _hf_model_terakhir = model
                 return teks, f"HF {model}"
-        except Exception:
+        except Exception as err:
             # model custom belum aktif di Serverless Inference / rate limit / timeout → coba model berikutnya
+            status = getattr(getattr(err, "response", None), "status_code", None)
+            pesan = str(err).splitlines()[0][:150] if str(err) else type(err).__name__
+            _hf_error = f"{model}: HTTP {status or type(err).__name__} — {pesan}"
+            if status in (401, 403):
+                break  # token tidak valid/tidak punya izin Inference Providers → model lain pasti gagal
             continue
     return "", ""
 
@@ -202,7 +219,7 @@ def tanya(pertanyaan: str) -> dict:
         teks = _fallback_lokal(konteks, perintah_input)
         engine = "Lokal (offline)"
     return {"jawaban": teks.strip(), "tool": deteksi_tool(teks) if engine != "Lokal (offline)" else None,
-            "sumber": konteks, "engine": engine}
+            "sumber": konteks, "engine": engine, "detail": _hf_error if engine != "Ollama " + OLLAMA_MODEL else ""}
 
 
 # ---------------------------------------------------------------------------
@@ -375,7 +392,8 @@ if __name__ == "__main__":
     db.init_db()
 
     konteks = konteks_lokal("berapa kalori tempe?")
-    assert "[PEDOMAN]" in konteks and "[DATA TKPI per 100g]" in konteks, konteks
+    assert "[DATA TKPI per 100g]" in konteks and "Keripik tempe" in konteks, konteks
+    assert "[PEDOMAN]" in konteks_lokal("berapa batas suhu aman ompreng?")
 
     teks_json = '{"tool": "simpan_siklus", "args": {"minggu": 1, "hari": "Rabu", "komponen": "Protein Hewani", ' \
                 '"porsi": "besar", "nama_bahan": "Ayam goreng kentucky, dada", "berat_kotor": 75}}'
@@ -412,4 +430,8 @@ if __name__ == "__main__":
     assert hasil_offline["engine"] == "Lokal (offline)", hasil_offline
     assert "data lokal" in hasil_offline["jawaban"]
     assert "[DATA TKPI per 100g]" in hasil_offline["sumber"]
+    assert "HF_TOKEN" in hasil_offline["detail"], hasil_offline["detail"]
+    # Pertanyaan kalori bahan tidak boleh menyeret pedoman AKG / bahan tak relevan
+    konteks_tempe = konteks_lokal("Berapa kalori 100g tempe?")
+    assert "Kelompok sasaran AKG" not in konteks_tempe and "Keripik tempe" in konteks_tempe, konteks_tempe
     print("Self-check ai_agent.py OK")

@@ -167,9 +167,11 @@ def _panggil_hf(pesan_user: str) -> tuple[str, str]:
                 return teks, f"HF {model}"
         except Exception as err:
             # model custom belum aktif di Serverless Inference / rate limit / timeout → coba model berikutnya
-            status = getattr(getattr(err, "response", None), "status_code", None)
-            pesan = str(err).splitlines()[0][:150] if str(err) else type(err).__name__
-            _hf_error = f"{model}: HTTP {status or type(err).__name__} — {pesan}"
+            resp = getattr(err, "response", None)
+            status = getattr(resp, "status_code", None)
+            body = " ".join((getattr(resp, "text", "") or "").split())[:200]
+            pesan = str(err).splitlines()[0][:120] if str(err) else type(err).__name__
+            _hf_error = f"{model}: HTTP {status or type(err).__name__} — {body or pesan}"
             if status in (401, 403):
                 break  # token tidak valid/tidak punya izin Inference Providers → model lain pasti gagal
             continue

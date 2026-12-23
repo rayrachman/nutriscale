@@ -15,7 +15,10 @@ import database as db
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 OLLAMA_TAGS = "http://127.0.0.1:11434/api/tags"
 OLLAMA_MODEL = "nutriscale-3b"
-HF_MODEL = "Qwen/Qwen2.5-7B-Instruct"
+OLLAMA_TIMEOUT = 0.4  # detik — di cloud tidak ada Ollama, koneksi localhost langsung ditolak
+HF_MODEL_CUSTOM = "rayrachman/nutriscale-sppg-3b-gguf"
+HF_MODELS = (HF_MODEL_CUSTOM, "Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-3B-Instruct")
+_hf_model_terakhir = None  # model HF yang terakhir berhasil → dicoba pertama di request berikutnya
 
 # Identik dengan system prompt fine-tuning rayrachman/nutriscale-sppg-3b-gguf.
 SYSTEM_PROMPT = (
@@ -89,8 +92,11 @@ def konteks_lokal(pertanyaan: str) -> str:
 # ---------------------------------------------------------------------------
 
 def ollama_siap() -> bool:
+    """Cek Ollama lokal dengan timeout sangat singkat; di Streamlit Cloud langsung False (connection refused)."""
+    if os.getenv("NUTRIScale_DISABLE_OLLAMA", "").lower() in ("1", "true", "yes"):
+        return False
     try:
-        resp = httpx.get(OLLAMA_TAGS, timeout=1.5)
+        resp = httpx.get(OLLAMA_TAGS, timeout=OLLAMA_TIMEOUT)
         if resp.status_code != 200:
             return False
         return any(OLLAMA_MODEL in m.get("name", "") for m in resp.json().get("models", []))
@@ -99,14 +105,15 @@ def ollama_siap() -> bool:
 
 
 def _token_hf() -> str:
+    """Token HF: st.secrets dulu, fallback ke environment variable."""
     try:
         import streamlit as st
         token = st.secrets.get("HF_TOKEN")
         if token:
-            return token
+            return str(token).strip()
     except Exception:
         pass
-    return os.getenv("HF_TOKEN", "")
+    return (os.getenv("HF_TOKEN") or "").strip()
 
 
 def _panggil_ollama(pesan_user: str) -> str:
@@ -123,21 +130,41 @@ def _panggil_ollama(pesan_user: str) -> str:
     return resp.json()["message"]["content"]
 
 
-def _panggil_hf(pesan_user: str) -> str:
+def _panggil_hf(pesan_user: str) -> tuple[str, str]:
+    """Cloud inference via InferenceClient: model custom dulu, lalu Qwen 7B/3B bila tidak didukung/sibuk."""
+    global _hf_model_terakhir
     token = _token_hf()
     if not token:
-        return ""
+        return "", ""
     from huggingface_hub import InferenceClient
-    client = InferenceClient(model=HF_MODEL, token=token)
-    resp = client.chat_completion(
-        messages=[{"role": "system", "content": f"{SYSTEM_PROMPT}\n\n{SKEMA_TOOL}"},
-                  {"role": "user", "content": pesan_user}],
-        temperature=0.2, max_tokens=400)
-    return resp.choices[0].message.content or ""
+
+    urutan = list(HF_MODELS)
+    if _hf_model_terakhir in urutan:
+        urutan.remove(_hf_model_terakhir)
+        urutan.insert(0, _hf_model_terakhir)
+    for model in urutan:
+        try:
+            client = InferenceClient(model=model, token=token, timeout=45)
+            resp = client.chat_completion(
+                messages=[{"role": "system", "content": f"{SYSTEM_PROMPT}\n\n{SKEMA_TOOL}"},
+                          {"role": "user", "content": pesan_user}],
+                temperature=0.2, max_tokens=400)
+            teks = (resp.choices[0].message.content or "").strip()
+            if teks:
+                _hf_model_terakhir = model
+                return teks, f"HF {model}"
+        except Exception:
+            # model custom belum aktif di Serverless Inference / rate limit / timeout → coba model berikutnya
+            continue
+    return "", ""
 
 
-def _fallback_lokal(konteks: str) -> str:
-    return ("LLM lokal/online tidak aktif — jawaban diambil langsung dari database lokal:\n\n" + konteks)
+def _fallback_lokal(konteks: str, perintah_input: bool = False) -> str:
+    if perintah_input or not konteks:
+        return ("Layanan AI sedang tidak tersedia (token Hugging Face belum diatur atau API sedang sibuk). "
+                "Perintah input belum diproses — silakan coba lagi atau gunakan menu Rencana/Hari ini.")
+    return ("Layanan AI sedang tidak tersedia (token Hugging Face belum diatur atau API sedang sibuk). "
+            "Berikut jawaban langsung dari data lokal Nutriscale:\n\n" + konteks)
 
 
 def _perintah_input(teks: str) -> bool:
@@ -153,26 +180,29 @@ def tanya(pertanyaan: str) -> dict:
     if not pertanyaan:
         return {"jawaban": "Silakan tulis pertanyaan atau perintah pencatatan.", "tool": None,
                 "sumber": "", "engine": "-"}
-    if _perintah_input(pertanyaan):
-        konteks, pesan_user = "", pertanyaan
-    else:
-        konteks = konteks_lokal(pertanyaan)
-        pesan_user = f"Konteks:\n{konteks}\n\nPertanyaan: {pertanyaan}"
-    teks, engine = "", ""
-    if ollama_siap():
-        try:
-            teks, engine = _panggil_ollama(pesan_user), f"Ollama {OLLAMA_MODEL}"
-        except Exception:
-            pass
-    if not teks.strip():
-        try:
-            teks, engine = _panggil_hf(pesan_user), f"HF {HF_MODEL}"
-        except Exception:
-            pass
-    if not teks.strip():
-        teks = _fallback_lokal(konteks or "LLM lokal/online tidak aktif — perintah input tidak diproses.")
+    perintah_input = _perintah_input(pertanyaan)
+    konteks, teks, engine = "", "", "-"
+    try:
+        if perintah_input:
+            pesan_user = pertanyaan
+        else:
+            konteks = konteks_lokal(pertanyaan)
+            pesan_user = f"Konteks:\n{konteks}\n\nPertanyaan: {pertanyaan}"
+        if ollama_siap():
+            try:
+                teks, engine = _panggil_ollama(pesan_user).strip(), f"Ollama {OLLAMA_MODEL}"
+            except Exception:
+                teks, engine = "", ""
+        if not teks:
+            teks, engine = _panggil_hf(pesan_user)
+        if not teks:
+            teks = _fallback_lokal(konteks, perintah_input)
+            engine = "Lokal (offline)"
+    except Exception:
+        teks = _fallback_lokal(konteks, perintah_input)
         engine = "Lokal (offline)"
-    return {"jawaban": teks.strip(), "tool": deteksi_tool(teks), "sumber": konteks, "engine": engine}
+    return {"jawaban": teks.strip(), "tool": deteksi_tool(teks) if engine != "Lokal (offline)" else None,
+            "sumber": konteks, "engine": engine}
 
 
 # ---------------------------------------------------------------------------
@@ -370,4 +400,16 @@ if __name__ == "__main__":
     ok, pesan = eksekusi_tool(tool_makanan)
     assert ok and len(db.ambil_log_suhu_makanan(date.today().isoformat())) == 1, pesan
     assert not validasi_tool({"tool": "simpan_siklus", "args": {"minggu": 3}})[0]
+
+    # Jalur cloud tanpa token & tanpa Ollama: tidak boleh exception, fallback deterministik dari data lokal.
+    os.environ.pop("HF_TOKEN", None)
+    os.environ["NUTRIScale_DISABLE_OLLAMA"] = "1"
+    assert _token_hf() == ""
+    assert _panggil_hf("tes") == ("", "")
+    assert "data lokal" in _fallback_lokal(konteks)
+    assert "belum diproses" in _fallback_lokal("", True)
+    hasil_offline = tanya("berapa kalori tempe?")
+    assert hasil_offline["engine"] == "Lokal (offline)", hasil_offline
+    assert "data lokal" in hasil_offline["jawaban"]
+    assert "[DATA TKPI per 100g]" in hasil_offline["sumber"]
     print("Self-check ai_agent.py OK")

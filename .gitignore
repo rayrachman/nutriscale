@@ -12,3 +12,14 @@ venv/
 *.db.bak
 *.db-wal
 *.db-shm
+*.db-journal
+
+# Bobot model / artefak inference lokal (jangan pernah di-commit)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+models/
+checkpoints/
